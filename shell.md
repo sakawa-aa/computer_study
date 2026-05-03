@@ -232,6 +232,301 @@ echo "Backup of $SOURCE_DIR completed successfully!"
 
 ---
 
+---
+
+## Windowsユーザーへの選択ガイド：コマンドプロンプト vs PowerShell
+
+Windowsユーザーの場合、シェル操作には「**コマンドプロンプト**」と「**PowerShell**」の2つの選択肢があります。
+
+### 詳細比較表
+
+| 項目 | コマンドプロンプト | PowerShell |
+|------|------------|-----------|
+| **正式名称** | cmd.exe | Windows PowerShell / PowerShell Core |
+| **登場時期** | Windows 1990年代から | 2006年から |
+| **言語体系** | DOS系コマンド | .NET Framework ベース |
+| **構文** | シンプル | より高機能（Bash寄り） |
+| **パイプ機能** | テキスト処理のみ | オブジェクト指向（強力） |
+| **スクリプト** | 基本的なみ | 本格的なプログラミング対応 |
+| **学習難易度** | 低い | 中程度 |
+| **プロフェッショナル向け** | ❌ いまは非推奨 | ✅ 推奨 |
+
+### コマンドプロンプトの特徴
+
+**メリット：**
+- シンプルで理解しやすい
+- 基本的なファイル操作に最適（cd、dir、copy、moveなど）
+- 古くから存在するため、資料が多い
+- 初心者に優しい
+
+**デメリット：**
+- 機能が限定的
+- 複雑な自動化には向かない
+- パイプ機能が弱い（テキスト処理のみ）
+- Microsoft は現在サポートを縮小中
+
+**使うべき場面：**
+- ファイルの移動・削除などの基本的な操作
+- 簡単なディレクトリ移動
+- ちょっとした確認作業
+
+### PowerShellの特徴
+
+**メリット：**
+- 非常に強力で拡張性が高い
+- オブジェクト指向のパイプが使える
+- スクリプト作成に最適
+- Bash に似た文法で Unix/Linux ユーザーにも親切
+- Microsoft が積極的にサポート中
+- Windows 10/11 に標準搭載
+- macOS や Linux にも対応している
+
+**デメリット：**
+- 学習曲線がある（初心者には少し複雑）
+- 初期段階では習得に時間がかかる
+- ヘルプを理解するのに時間がかかる場合がある
+
+**使うべき場面：**
+- シェルスクリプトを本格的に書きたい
+- 複雑な自動化・バッチ処理
+- サーバー管理や DevOps 作業
+- 長期的なスキル習得
+
+### 実装例の比較
+
+**ファイルのリストアップ（テキスト形式で）：**
+
+```cmd
+REM コマンドプロンプト
+dir /s | find "txt"
+```
+
+```powershell
+# PowerShell（より強力）
+Get-ChildItem -Recurse | Where-Object { $_.Name -like "*txt*" }
+```
+
+### エンジニアキャリアを目指す場合の選択
+
+⭐ **エンジニアとして複数の言語を学ぶ予定なら、以下の優先順位で学ぶべき：**
+
+1. **Bash（Linux/Unix）** → 最優先 ⭐⭐⭐
+2. **PowerShell（Windows）** → 次点
+3. **コマンドプロンプト** → 学ぶ必要なし（古い）
+
+**理由：**
+- 業界標準は **Linux/Unix** ベース
+- クラウド開発（AWS、Azure、Google Cloud など）では Linux が主流
+- GitやDocker、Node.js、Pythonなどの開発環境も Linux ベース
+- サーバーサイドエンジニアの90%以上が Linux を使用
+- 将来、Mac や Linux に環境を移した時に即座に対応できる
+- Bash を学べば、他の shell（zsh、fishなど）への移行も容易
+
+---
+
+## Windows Subsystem for Linux（WSL）について
+
+### WSLとは？
+
+**WSL（Windows Subsystem for Linux）** は、Windows 10/11 上で **Linux 環境をネイティブに動作させる仕組み**です。
+
+| 項目 | 説明 |
+|------|------|
+| **何か？** | Windows上で実際のLinuxカーネルが動作 |
+| **どう使う？** | ターミナルからLinuxコマンドを実行 |
+| **ファイルアクセス** | Windows と Linux のファイルを共有可能 |
+| **バージョン** | WSL 2（現在の最新版）がおすすめ |
+
+### WSLのメリット
+
+#### 1. **Bash が使える**
+```bash
+# Windows のターミナルで直接 Linux コマンド実行
+bash
+```
+
+#### 2. **Linux の標準開発環境**
+- Node.js、Python、Ruby、Go、Rust など、ほぼすべてのプログラミング言語が Linux ベースで動作
+- Docker が使える（コンテナ開発に必須）
+- Git、npm、pipなど開発ツールがネイティブに動作
+
+#### 3. **サーバー環境と同じ**
+- 自分の PC でサーバー環境を再現可能
+- 本番環境との差異がない
+- デバッグが容易
+
+#### 4. **MacやLinuxへの移行が容易**
+- Bash のスキルは完全に互換
+- コマンドやスクリプトがそのまま動作
+
+#### 5. **複数の Linux ディストリビューション対応**
+- Ubuntu（最も人気）
+- Debian
+- Fedora
+- その他
+
+### WSLのセットアップ（Windows 10/11）
+
+**ステップ1：PowerShell（管理者権限）で実行**
+```powershell
+# WSL をインストール
+wsl --install
+```
+
+**ステップ2：再起動して Ubuntu をセットアップ**
+- ユーザー名とパスワードを設定
+
+**ステップ3：Bash で Linux コマンド実行開始**
+```bash
+pwd
+ls -la
+mkdir projects
+cd projects
+```
+
+### Bash で複数の言語を学ぶ例
+
+**WSL上で Python を実行：**
+```bash
+python3 --version
+python3 << 'EOF'
+print("Hello, World!")
+EOF
+```
+
+**WSL上で Node.js を実行：**
+```bash
+node --version
+npm install -g typescript
+```
+
+**WSL上で Git を使用：**
+```bash
+git clone https://github.com/example/repo.git
+cd repo
+git log --oneline
+```
+
+### エンジニアが WSL を使うべき理由
+
+| 場面 | 理由 |
+|------|------|
+| **Webバックエンド開発** | Node.js、Python、Go などのサーバー言語は Linux ベース |
+| **DevOps・インフラ** | Docker、Kubernetes、クラウドツールは全て Linux で動作 |
+| **DB操作** | MySQL、PostgreSQL、MongoDB など、サーバーは Linux で稼働 |
+| **CI/CD パイプライン** | GitHub Actions、Jenkins などは Linux 上で実行される |
+| **コンテナ開発** | Docker コンテナは Linux ベース、本番環境と完全一致 |
+
+### WSL + Bash を使わない場合のデメリット
+
+❌ **コマンドプロンプト/PowerShell のみの場合：**
+- Linux の標準コマンドが使えない
+- シェルスクリプト習得が複雑
+- サーバー環境を再現できない
+- 転職時に「Linux 未経験」という大きな弱点
+
+---
+
+### エンジニアロードマップ：Windowsユーザーの最適な学習順序
+
+#### **フェーズ1：環境構築（1時間）**
+1. WSL 2 をインストール
+2. Ubuntu をセットアップ
+3. Bash のターミナルで操作確認
+
+#### **フェーズ2：Bash の基礎（1週間）**
+```bash
+# 基本コマンド
+pwd, ls, cd, mkdir, cp, mv, rm, cat, echo
+
+# パイプとリダイレクト
+ls -la | grep ".txt"
+echo "Hello" > file.txt
+
+# ファイル権限
+chmod +x script.sh
+./script.sh
+```
+
+#### **フェーズ3：シェルスクリプト（2週間）**
+```bash
+# ループ
+for file in *.txt; do
+  echo $file
+done
+
+# 条件分岐
+if [ -f "config.txt" ]; then
+  echo "File exists"
+fi
+```
+
+#### **フェーズ4：プログラミング言語学習（以降）**
+- **Python** → スクリプト、データ分析、機械学習
+- **JavaScript/Node.js** → Webバックエンド、フロントエンド
+- **Go/Rust** → システムプログラミング、パフォーマンス重視
+- **すべて Linux ベースで開発可能**
+
+---
+
+### Windows ユーザーの推奨セットアップ
+
+```
+Windows 11
+    ↓
+WSL 2 インストール
+    ↓
+Ubuntu 22.04 LTS セットアップ
+    ↓
+Bash でプログラミング開発
+    ↓
+VS Code（WSL拡張機能付き）で IDE 開発
+```
+
+**VS Code 設定：**
+- 「WSL」拡張機能をインストール
+- リモート WSL に接続
+- WSL 上のファイルを VS Code で直接編集・実行
+
+### PowerShell について
+
+**PowerShell は学ぶべき？**
+- エンジニアとしての **優先度は低い**
+- 仕事で Windows サーバー管理が必要になったら学べばいい
+- DevOps やクラウド開発では Bash で十分
+
+---
+
+
+
+#### パターン1：「今すぐシェルを使い始めたい」
+→ **コマンドプロンプト** で基本操作から始める
+- cd、dir、copy などでファイル操作に慣れる
+- 理解しやすく、すぐに実践できる
+
+#### パターン2：「しっかり学びたい・複雑な処理がしたい」
+→ **PowerShell** を学ぶ
+- スクリプト作成の基礎を習得
+- 自動化・バッチ処理が可能に
+- 将来的により応用的な処理ができる
+
+#### パターン3：「迷っている」
+→ **PowerShell を推奨**
+- Windows 10/11 には標準搭載
+- Microsoft の公式推奨
+- Unix/Linux への移行も容易
+- 長期的には PowerShell のスキルが有用
+
+### Windows Subsystem for Linux（WSL）という選択肢
+
+Windowsで本格的なLinux環境を使いたい場合：
+- **WSL（Windows Subsystem for Linux）** のインストール
+- 実際のbashやzshが使える
+- Linux コマンドをそのまま利用可能
+- 開発環境として最適
+
+---
+
 ## 最初のコマンド
 
 ### Mac/Linuxの場合
